@@ -1,5 +1,27 @@
-# Welcome to GitHub Desktop!
+# 가계부 (휴대폰 설치용 웹앱)
 
-This is your README. READMEs are where you can communicate what your project is and how to use it.
+`docs/` 폴더에 있는 가계부는 **PWA(설치형 웹앱)** 입니다. 웹 주소로 열고 "홈 화면에 추가"하면 일반 앱처럼 아이콘이 생기고, 인터넷 없이도 동작합니다.
 
-Write your name on line 6, save it, and then head back to GitHub Desktop.
+## 기능
+- 수입/지출 기록 (금액 빠른 입력 버튼, 카테고리, 날짜, 메모)
+- 월별 내역 · 일별 합계 · 메모 검색 · 수입/지출/카테고리 필터
+- 달력 보기 (날짜별 수입/지출 표시, 날짜를 눌러 바로 추가)
+- 통계: 카테고리별 지출 비율, 최근 6개월 추이, 지난달 대비
+- 월 예산 설정 → 남은 금액과 하루 사용 가능 금액 표시
+- 카테고리 추가/삭제, 다크 모드
+- 백업(JSON) 내보내기/불러오기, 엑셀용 CSV 내보내기
+- 데이터는 휴대폰 안(브라우저 저장소)에만 저장되며 서버로 전송되지 않음
+
+## 휴대폰에 설치하기
+1. `docs/` 폴더를 HTTPS 주소로 배포합니다 (예: GitHub Pages → Settings → Pages → Branch 선택, 폴더 `/docs`).
+2. 휴대폰에서 그 주소를 엽니다.
+   - **Android(Chrome)**: ⋮ 메뉴 → *홈 화면에 추가* 또는 *앱 설치*
+   - **iPhone(Safari)**: 공유 버튼 → *홈 화면에 추가*
+
+## PC에서 미리 보기
+```bash
+cd docs && python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000
+```
+
+파일을 수정한 뒤에는 `docs/sw.js`의 `VERSION` 값을 올려야 설치된 앱이 새 버전을 받아옵니다.
